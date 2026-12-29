@@ -41,7 +41,7 @@ Every fact lives in exactly one of these; the others link to it.
 
 ## Commands
 
-- `./gradlew` — `clean build`: tests of both modules, then `design/verify_design_tripwires.sh` (Linux only); CI runs it on Linux/macOS/Windows × JDK 17/21/25 (`.github/workflows/gradle.yml`), plus the tripwire in a job of its own.
+- `./gradlew` — `clean build`: tests of both modules, then `design/verify_design_tripwires.sh` (Linux only); CI runs it on Linux/Windows × JDK 17/21/25 (`.github/workflows/gradle.yml`), plus the tripwire in a job of its own.
 - `./gradlew :fake-servlet5:test --tests '*FakeRequestTest*'` — one test class.
 - Releasing: the steps in `CONTRIBUTING.md`.
 
