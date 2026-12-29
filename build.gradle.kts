@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
-    kotlin("jvm") version "2.4.20"
+    kotlin("jvm") version "2.5.0"
     `maven-publish`
     signing
     id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
@@ -98,7 +98,7 @@ subprojects {
 }
 
 // checks the doc layer (AGENTS.md, design/); needs bash + git, hence Linux only - CI runs it in a job of its own
-val verifyDesignTripwires by tasks.registering(Exec::class) {
+val verifyDesignTripwires = tasks.register<Exec>("verifyDesignTripwires") {
     onlyIf { System.getProperty("os.name").lowercase().contains("linux") }
     commandLine("design/verify_design_tripwires.sh")
 }
